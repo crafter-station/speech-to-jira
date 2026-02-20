@@ -17,6 +17,26 @@ export const metadata: Metadata = {
   title: "Speech to Jira — Voice-powered Kanban",
   description:
     "Speak your tasks and watch a Jira-like kanban board build itself in real-time with AI-powered task detection.",
+  openGraph: {
+    title: "Speech to Jira",
+    description:
+      "Speak your tasks. Watch the board build itself.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Speech to Jira — Voice-powered Kanban",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Speech to Jira",
+    description: "Speak your tasks. Watch the board build itself.",
+    images: ["/og-twitter.png"],
+  },
 };
 
 export default function RootLayout({
@@ -27,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased noise scanlines`}
       >
         <QueryProvider>{children}</QueryProvider>
       </body>
