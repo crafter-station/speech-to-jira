@@ -36,7 +36,6 @@ export function SpeechRecorder({
 }: SpeechRecorderProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when transcript updates
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -44,48 +43,47 @@ export function SpeechRecorder({
   }, [fullTranscript, partialTranscript]);
 
   return (
-    <div className="border border-border/60 bg-card/50">
+    <div className="border border-border bg-card">
       {/* Toolbar */}
-      <div className="flex items-center gap-2 px-3 py-2 border-b border-border/40">
+      <div className="flex items-center gap-2 px-3 py-2 border-b border-border">
         <Button
           variant={isRecording ? "destructive" : "default"}
           size="sm"
-          className="h-7 gap-1.5 px-2.5 text-xs"
+          className={`h-7 gap-1.5 px-3 text-xs font-mono uppercase tracking-wider ${
+            isRecording ? "rec-pulse" : ""
+          }`}
           onClick={isRecording ? onStop : onStart}
         >
           {isRecording ? (
             <>
-              <Square className="h-3 w-3" />
+              <Square className="h-2.5 w-2.5" />
               Stop
             </>
           ) : (
             <>
               <Mic className="h-3 w-3" />
-              Record
+              Rec
             </>
           )}
         </Button>
 
         {isRecording && (
           <div className="flex items-center gap-2">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-500" />
-            </span>
-            <span className="text-[11px] font-mono text-muted-foreground">
+            <div className="h-1.5 w-1.5 bg-[#cc2233]" />
+            <span className="text-[11px] font-mono text-[#cc2233] tabular-nums">
               {formatTime(elapsedSeconds)}
             </span>
           </div>
         )}
 
         {phase === "idle" && !fullTranscript && (
-          <span className="text-[11px] text-muted-foreground">
-            Ready to record
+          <span className="text-[10px] text-muted-foreground font-mono">
+            READY
           </span>
         )}
 
         {error && (
-          <span className="text-[11px] text-destructive">{error}</span>
+          <span className="text-[10px] text-[#cc2233] font-mono">{error}</span>
         )}
 
         <div className="ml-auto flex items-center gap-1">
@@ -93,7 +91,7 @@ export function SpeechRecorder({
             <Button
               variant="ghost"
               size="sm"
-              className="h-6 w-6 p-0"
+              className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
               onClick={onReset}
             >
               <RotateCcw className="h-3 w-3" />
@@ -102,23 +100,23 @@ export function SpeechRecorder({
         </div>
       </div>
 
-      {/* Transcript area — fixed height, auto-scroll */}
+      {/* Transcript area */}
       <div
         ref={scrollRef}
         className="h-[100px] overflow-y-auto px-3 py-2 scrollbar-thin"
       >
         {!fullTranscript && !partialTranscript ? (
-          <p className="text-[11px] text-muted-foreground/50 select-none">
-            Transcript will appear here...
+          <p className="text-[10px] text-muted-foreground/30 select-none font-mono uppercase">
+            Transcript output...
           </p>
         ) : (
-          <p className="text-[12px] leading-relaxed text-foreground/70 font-mono">
+          <p className="text-[12px] leading-relaxed text-foreground/60 font-mono">
             {fullTranscript}
             {partialTranscript && (
-              <span className="text-foreground/40">{" "}{partialTranscript}</span>
+              <span className="text-[#2a3fff]/60">{" "}{partialTranscript}</span>
             )}
             {isRecording && (
-              <span className="inline-block w-[2px] h-[13px] bg-foreground/40 ml-0.5 animate-pulse align-text-bottom" />
+              <span className="inline-block w-[6px] h-[12px] bg-[#2a3fff] ml-1 animate-pulse align-text-bottom" />
             )}
           </p>
         )}

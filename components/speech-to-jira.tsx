@@ -5,7 +5,7 @@ import { useKanbanBoard } from "@/hooks/use-kanban-board";
 import { SpeechRecorder } from "@/components/speech-recorder";
 import { KanbanBoard } from "@/components/kanban-board";
 import { Button } from "@/components/ui/button";
-import { Trash2 } from "lucide-react";
+import { X } from "lucide-react";
 
 export function SpeechToJira() {
   const speech = useSpeechToText();
@@ -18,7 +18,7 @@ export function SpeechToJira() {
 
   return (
     <div className="flex flex-col gap-3 h-full">
-      {/* Recorder + clear — fixed row height */}
+      {/* Recorder + clear */}
       <div className="flex items-start gap-2 shrink-0">
         <div className="flex-1">
           <SpeechRecorder
@@ -36,17 +36,18 @@ export function SpeechToJira() {
         <Button
           variant="ghost"
           size="sm"
-          className={`h-7 gap-1.5 text-[11px] text-muted-foreground transition-opacity ${
-            board.tasks.length > 0 ? "opacity-100" : "opacity-0 pointer-events-none"
+          className={`h-7 w-7 p-0 text-muted-foreground/40 hover:text-[#cc2233] transition-all ${
+            board.tasks.length > 0
+              ? "opacity-100"
+              : "opacity-0 pointer-events-none"
           }`}
           onClick={handleReset}
         >
-          <Trash2 className="h-3 w-3" />
-          Clear
+          <X className="h-3.5 w-3.5" />
         </Button>
       </div>
 
-      {/* Board — fills remaining space */}
+      {/* Board */}
       <KanbanBoard
         tasks={board.tasks}
         autoMoves={board.autoMoves}
