@@ -1,4 +1,6 @@
 import { SpeechToJira } from "@/components/speech-to-jira";
+import { GithubBadge } from "@/components/github-badge";
+import { CrafterStationLogo } from "@/components/logos/crafter-station";
 
 export default function Home() {
   return (
@@ -14,6 +16,17 @@ export default function Home() {
           <span className="text-[10px] text-muted-foreground font-mono uppercase tracking-widest">
             Live Board
           </span>
+          <div className="ml-auto flex items-center gap-3">
+            <GithubBadge />
+            <a
+              href="https://crafterstation.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground/30 hover:text-foreground/50 transition-colors"
+            >
+              <CrafterStationLogo className="h-4 w-auto" />
+            </a>
+          </div>
         </div>
       </header>
 
